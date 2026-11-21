@@ -13,7 +13,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class HeroService {
     private final HeroRepository heroRepository;
-
     public List<Hero> listAllOrFindByName (String name){
         return name == null ? heroRepository.listAll() : heroRepository.findByName(name);
     }
@@ -21,7 +20,6 @@ public class HeroService {
         return heroRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Id not found"));
     }
     public Hero save(Hero hero){
-
         return heroRepository.save(hero);
     }
     public void delete (Long id){

@@ -1,5 +1,6 @@
 package academy.devdojo.primeira_api.service;
 
+import academy.devdojo.primeira_api.commons.HeroUtils;
 import academy.devdojo.primeira_api.domain.Hero;
 
 
@@ -28,15 +29,14 @@ class HeroServiceTest {
     private HeroService heroService;
     @Mock
     private HeroRepository heroRepository;
+    @InjectMocks
+    private HeroUtils heroUtils;
 
-    private final List<Hero> heroesList = new ArrayList<>();
+    private List<Hero> heroesList = new ArrayList<>();
 
     @BeforeEach
     void init(){
-        var stu = new Hero(2L,"Stu","Avanço com rastro de fogo");
-        var stu2 = new Hero(3L,"Stu","Hypercharge");
-        var piper = new Hero(1L,"Piper","Deixar bombas ao pular de paraquedas");
-        heroesList.addAll(List.of(piper,stu,stu2));
+        heroesList = heroUtils.newListOfHeroes();
     }
 
     @Test
@@ -81,7 +81,7 @@ class HeroServiceTest {
     }
     @Test
     void save_CreatedHero_WhenSuccessful() {
-        Hero newHero = Hero.builder().id(99L).name("NewAnime").descriptionUltPower("NewDescription").build();
+        Hero newHero = heroUtils.newHeroToSave();
         BDDMockito.when(heroRepository.save(newHero)).thenReturn(newHero);
         var save = heroService.save(newHero);
         Assertions.assertThat(save).isEqualTo(newHero).hasNoNullFieldsOrProperties();

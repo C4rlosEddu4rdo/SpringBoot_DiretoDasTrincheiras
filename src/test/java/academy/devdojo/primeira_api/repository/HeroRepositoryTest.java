@@ -1,5 +1,6 @@
 package academy.devdojo.primeira_api.repository;
 
+import academy.devdojo.primeira_api.commons.HeroUtils;
 import academy.devdojo.primeira_api.data.HeroData;
 import academy.devdojo.primeira_api.domain.Hero;
 import org.assertj.core.api.Assertions;
@@ -20,13 +21,13 @@ class HeroRepositoryTest {
     private HeroRepository heroRepository;
     @Mock
     private HeroData heroData;
-    private final List<Hero> heroesList = new ArrayList<>();
+    @InjectMocks
+    private HeroUtils  heroUtils;
+    private List<Hero> heroesList = new ArrayList<>();
 
     @BeforeEach
     void init(){
-        var stu = new Hero(2L,"Stu","Avanço com rastro de fogo");
-        var piper = new Hero(1L,"Piper","Deixar bombas ao pular de paraquedas");
-        heroesList.addAll(List.of(piper,stu));
+        heroesList = heroUtils.newListOfHeroes();
     }
 
     @Test
@@ -68,7 +69,7 @@ class HeroRepositoryTest {
     @DisplayName("Salvar quando criar Hero")
     void save_CriarHero_QuandoBemSucessedido() {
         BDDMockito.when(heroData.getHeroes()).thenReturn(heroesList);
-        var heroSave = Hero.builder().id(99L).name(" ").descriptionUltPower(" ").build();
+        var heroSave = heroUtils.newHeroToSave();
         var save = heroRepository.save(heroSave);
         Assertions.assertThat(save).isEqualTo(heroSave).hasNoNullFieldsOrProperties();
         var byIdOptional = heroRepository.findById(heroSave.getId());

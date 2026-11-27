@@ -16,7 +16,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @Slf4j
-@RequestMapping("v1/hero")
+@RequestMapping("/v1/hero")
 public class HeroController{
     private final HeroService service;
     private final HeroMapper mapper;

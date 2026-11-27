@@ -18,7 +18,7 @@ public class HeroService {
         return name == null ? heroRepository.listAll() : heroRepository.findByName(name);
     }
     public Hero findByIdOrElseThrow(Long id){
-        return heroRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Id not found"));
+        return heroRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Id not found"));
     }
     public Hero save(Hero hero){
         return heroRepository.save(hero);

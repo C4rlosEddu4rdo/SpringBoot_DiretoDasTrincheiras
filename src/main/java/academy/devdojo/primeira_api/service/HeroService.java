@@ -13,7 +13,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class HeroService {
     private final HeroRepository heroRepository;
-
     public List<Hero> listAllOrFindByName (String name){
         return name == null ? heroRepository.listAll() : heroRepository.findByName(name);
     }

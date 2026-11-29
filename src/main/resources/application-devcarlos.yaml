@@ -1,0 +1,4 @@
+datasource:
+  url: "host/8080"
+  username: "carlos"
+  password: "1234"

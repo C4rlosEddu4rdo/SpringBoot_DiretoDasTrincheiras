@@ -18,3 +18,8 @@ server:
 logging:
   level:
     academy.devdojo: debug
+
+datasource:
+  url: "localhost/8080"
+  username: "note"
+  password: "1234"

@@ -2,8 +2,10 @@ package academy.devdojo.primeira_api.controller;
 
 import academy.devdojo.primeira_api.commons.FileUtils;
 import academy.devdojo.primeira_api.commons.HeroUtils;
+import academy.devdojo.primeira_api.config.ConnectionConfiguration;
 import academy.devdojo.primeira_api.data.HeroData;
 import academy.devdojo.primeira_api.domain.Hero;
+import academy.devdojo.primeira_api.external.dependency.Connection;
 import academy.devdojo.primeira_api.mapper.HeroMapperImpl;
 import academy.devdojo.primeira_api.repository.HeroRepository;
 import academy.devdojo.primeira_api.service.HeroService;
@@ -16,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -29,7 +32,8 @@ import java.util.List;
 
 @WebMvcTest(HeroController.class)
 //@ComponentScan(basePackages = "academy.devdojo")
-@Import({HeroMapperImpl.class, HeroService.class, HeroData.class, HeroRepository.class,FileUtils.class,HeroUtils.class})
+@Import({HeroMapperImpl.class, HeroService.class, HeroData.class, HeroRepository.class,FileUtils.class,HeroUtils.class,ConnectionConfiguration.class})
+//@ActiveProfiles("test")
 class HeroControllerTest {
     private static final String URl = "/v1/hero";
     @Autowired
@@ -43,7 +47,6 @@ class HeroControllerTest {
     @MockitoBean
     HeroData heroData;
     private List<Hero> heroes = new ArrayList<>();
-
     @BeforeEach
     void setUp() {
         heroes = heroUtils.newListOfHeroes();

@@ -1,7 +1,10 @@
 package academy.devdojo.primeira_api.repository;
 
+import academy.devdojo.primeira_api.config.ConnectionConfiguration;
 import academy.devdojo.primeira_api.domain.Producer;
 import academy.devdojo.primeira_api.external.dependency.Connection;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -15,9 +18,10 @@ import java.util.Optional;
 @Repository
 @RequiredArgsConstructor
 @Log4j2
+
 public class ProducerRepository {
-    @Qualifier(value ="connection2")
-    private final Connection connection;
+    //@Qualifier(value ="connection2")
+    private final ConnectionConfiguration configuration;
 
     private static final List<Producer> PRODUCERS = new ArrayList<>();
     static {
@@ -32,7 +36,7 @@ public class ProducerRepository {
         return PRODUCERS.stream().filter(Producer -> Producer.getId().equals(id)).findFirst();
     }
     public List<Producer> findByName(String name) {
-        log.debug(connection);
+        log.debug(configuration);
         return PRODUCERS.stream().filter(p -> p.getName().equalsIgnoreCase(name)).toList();
     }
 

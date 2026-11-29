@@ -4,6 +4,7 @@ import academy.devdojo.primeira_api.domain.Hero;
 import academy.devdojo.primeira_api.dto.request.HeroPostRequest;
 import academy.devdojo.primeira_api.dto.request.HeroPutRequest;
 import academy.devdojo.primeira_api.dto.response.HeroResponse;
+import academy.devdojo.primeira_api.external.dependency.Connection;
 import academy.devdojo.primeira_api.mapper.HeroMapper;
 import academy.devdojo.primeira_api.service.HeroService;
 import lombok.RequiredArgsConstructor;
@@ -20,9 +21,11 @@ import java.util.List;
 public class HeroController{
     private final HeroService service;
     private final HeroMapper mapper;
+    private final Connection connection;
 
     @GetMapping()
     public ResponseEntity<List<HeroResponse>> listAllOrFindByName(@RequestParam(required = false) String name){
+        log.info("Connection: {}",connection);
         log.info("Solitação recebida para listar todos os heroes ou encontrar por nome {}",name);
         var hero = service.listAllOrFindByName(name);
         var heroResponseList = mapper.toHeroResponseList(hero);

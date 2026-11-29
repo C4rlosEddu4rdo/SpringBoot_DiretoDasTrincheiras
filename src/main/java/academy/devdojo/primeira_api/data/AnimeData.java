@@ -8,11 +8,13 @@ import java.util.List;
 
 @Component
 public class AnimeData {
-    private static List<Anime> animes = new ArrayList<>();
+    private static final List<Anime> animes = new ArrayList<>();
+
     static {
-        animes.addAll(List.of(new Anime(1L,"Naruto"),new Anime(2L,"Dragon Ball Z")));
+        animes.addAll(List.of(new Anime(1L, "Naruto"), new Anime(2L, "Dragon Ball Z")));
     }
-    public List<Anime> getAnimes(){
+
+    public List<Anime> getAnimes() {
         return animes;
     }
 

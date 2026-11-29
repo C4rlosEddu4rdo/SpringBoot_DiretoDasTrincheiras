@@ -13,20 +13,25 @@ import java.util.List;
 @RequiredArgsConstructor
 public class HeroService {
     private final HeroRepository heroRepository;
-    public List<Hero> listAllOrFindByName (String name){
+
+    public List<Hero> listAllOrFindByName(String name) {
         return name == null ? heroRepository.listAll() : heroRepository.findByName(name);
     }
-    public Hero findByIdOrElseThrow(Long id){
+
+    public Hero findByIdOrElseThrow(Long id) {
         return heroRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Id not found"));
     }
-    public Hero save(Hero hero){
+
+    public Hero save(Hero hero) {
         return heroRepository.save(hero);
     }
-    public void delete (Long id){
+
+    public void delete(Long id) {
         Hero heroById = findByIdOrElseThrow(id);
         heroRepository.delete(heroById);
     }
-    public void update (Hero hero){
+
+    public void update(Hero hero) {
         findByIdOrElseThrow(hero.getId());
         heroRepository.update(hero);
     }

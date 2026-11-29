@@ -2,7 +2,6 @@ package academy.devdojo.primeira_api.external.dependency;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 @ToString

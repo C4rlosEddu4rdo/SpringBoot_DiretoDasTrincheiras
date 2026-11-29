@@ -1,1 +1,12 @@
-[{"id":1,"name":"Piper","descriptionUltPower":"Deixar bombas ao pular de paraquedas"},{"id":2,"name":"Stu","descriptionUltPower":"Avanço com rastro de fogo"}]
+[
+  {
+    "id": 1,
+    "name": "Piper",
+    "descriptionUltPower": "Deixar bombas ao pular de paraquedas"
+  },
+  {
+    "id": 2,
+    "name": "Stu",
+    "descriptionUltPower": "Avanço com rastro de fogo"
+  }
+]

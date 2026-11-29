@@ -1,4 +1,4 @@
 datasource:
-  url: "test"
-  username: "carlos"
-  password: "1234"
+  url: ${DS_URL:test}
+  username: ${DS_USERNAME:carlos}
+  password: ${DS_PASSWORD:1234}

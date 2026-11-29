@@ -16,7 +16,8 @@ public class Anime {
 
     @Getter
     private static List<Anime> animes = new ArrayList<>();
+
     static {
-        animes.addAll(List.of(new Anime(1L,"Naruto"),new Anime(2L,"Dragon Ball Z")));
+        animes.addAll(List.of(new Anime(1L, "Naruto"), new Anime(2L, "Dragon Ball Z")));
     }
 }

@@ -18,8 +18,7 @@ server:
 logging:
   level:
     academy.devdojo: debug
-
 datasource:
-  url: "localhost/8080"
-  username: "note"
-  password: "1234"
+  url: ${DS_URL:localhost/}:${DS_PORT:8080}
+  username: ${DS_USERNAME:carlos}
+  password: ${DS_PASSWORD:1234}

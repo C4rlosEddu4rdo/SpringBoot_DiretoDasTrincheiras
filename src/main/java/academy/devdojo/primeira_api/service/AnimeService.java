@@ -17,10 +17,12 @@ public class AnimeService {
     public List<Anime> findAll(String name) {
         return name == null ? animeRepository.listAll() : animeRepository.findByName(name);
     }
+
     public Anime findByIdOrElseThrow(Long id) {
         return animeRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "ID not exists"));
     }
-    public Anime save (Anime anime){
+
+    public Anime save(Anime anime) {
         return animeRepository.save(anime);
     }
 
@@ -28,7 +30,8 @@ public class AnimeService {
         Anime animeById = findByIdOrElseThrow(id);
         animeRepository.deleteById(animeById);
     }
-    public void update(Anime anime){
+
+    public void update(Anime anime) {
         Anime animeUpdate = findByIdOrElseThrow(anime.getId());
         animeRepository.save(animeUpdate);
     }

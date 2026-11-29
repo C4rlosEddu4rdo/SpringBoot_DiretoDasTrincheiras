@@ -10,9 +10,9 @@ import org.mockito.BDDMockito;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @ExtendWith(MockitoExtension.class)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
@@ -22,11 +22,11 @@ class HeroRepositoryTest {
     @Mock
     private HeroData heroData;
     @InjectMocks
-    private HeroUtils  heroUtils;
+    private HeroUtils heroUtils;
     private List<Hero> heroesList = new ArrayList<>();
 
     @BeforeEach
-    void init(){
+    void init() {
         heroesList = heroUtils.newListOfHeroes();
     }
 
@@ -38,6 +38,7 @@ class HeroRepositoryTest {
         var listAll = heroRepository.listAll();
         Assertions.assertThat(listAll).isNotNull().hasSize(heroesList.size());
     }
+
     @Test
     @Order(2)
     @DisplayName("Listar Nomes Passados Pelo Parâmetro")
@@ -47,14 +48,16 @@ class HeroRepositoryTest {
         var heroByName = heroRepository.findByName(heroExpected.getName());
         Assertions.assertThat(heroByName).isNotNull().contains(heroExpected);
     }
+
     @Test
     @Order(3)
     @DisplayName("Lista vazia quando parâmetro for nulo")
-    void findByNameEmpty_RetorneListaDeNomesVazia_QuandoParametroSerNulo(){
+    void findByNameEmpty_RetorneListaDeNomesVazia_QuandoParametroSerNulo() {
         BDDMockito.when(heroData.getHeroes()).thenReturn(heroesList);
         var heroByName = heroRepository.findByName(null);
         Assertions.assertThat(heroByName).isNotNull().isEmpty();
     }
+
     @Test
     @Order(4)
     @DisplayName("Encontrar Hero por id")
@@ -64,6 +67,7 @@ class HeroRepositoryTest {
         var hero = heroRepository.findById(heroFirstExpected.getId());
         Assertions.assertThat(hero).isPresent().contains(heroFirstExpected);
     }
+
     @Test
     @Order(5)
     @DisplayName("Salvar quando criar Hero")
@@ -85,6 +89,7 @@ class HeroRepositoryTest {
         heroRepository.delete(first);
         Assertions.assertThat(heroesList).isNotEmpty().doesNotContain(first);
     }
+
     @Test
     @Order(7)
     @DisplayName("Atualizar Hero")
@@ -94,11 +99,10 @@ class HeroRepositoryTest {
         first.setName("NovoName");
         heroRepository.update(first);
         Assertions.assertThat(heroesList).contains(first);
-        var heroByIdOptional  = heroRepository.findById(first.getId());
+        var heroByIdOptional = heroRepository.findById(first.getId());
         Assertions.assertThat(heroByIdOptional).isPresent();
         Assertions.assertThat(heroByIdOptional.get().getName()).isEqualTo(first.getName());
     }
-    
 
 
 }

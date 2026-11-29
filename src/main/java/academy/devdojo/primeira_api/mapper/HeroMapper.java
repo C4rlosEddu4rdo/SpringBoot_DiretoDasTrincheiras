@@ -11,11 +11,11 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface HeroMapper {
 
-   Hero toHero(HeroPostRequest hero);
+    Hero toHero(HeroPostRequest hero);
 
-   HeroResponse toHeroResponse(Hero hero);
+    HeroResponse toHeroResponse(Hero hero);
 
-   List<HeroResponse> toHeroResponseList(List<Hero> hero);
+    List<HeroResponse> toHeroResponseList(List<Hero> hero);
 
-   Hero toHero(HeroPutRequest heroPutRequest);
+    Hero toHero(HeroPutRequest heroPutRequest);
 }

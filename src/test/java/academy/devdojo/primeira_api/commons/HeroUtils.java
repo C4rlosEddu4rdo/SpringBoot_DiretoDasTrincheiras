@@ -1,12 +1,8 @@
 package academy.devdojo.primeira_api.commons;
 
 import academy.devdojo.primeira_api.domain.Hero;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Component;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,7 +14,7 @@ public class HeroUtils {
         return new ArrayList<>(List.of(piper, stu));
     }
 
-    public Hero newHeroToSave (){
+    public Hero newHeroToSave() {
         return Hero.builder().id(99L).name("Bull").descriptionUltPower("Avancar").build();
     }
 

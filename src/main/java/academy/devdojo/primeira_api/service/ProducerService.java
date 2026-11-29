@@ -17,16 +17,20 @@ public class ProducerService {
     public List<Producer> findAll(String name) {
         return name == null ? repository.listAll() : repository.findByName(name);
     }
+
     public Producer findByIdOrElseThrow(Long id) {
-       return repository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "ID not exists"));
+        return repository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "ID not exists"));
     }
+
     public Producer save(Producer producer) {
         return repository.save(producer);
     }
-    public void delete(Long id){
+
+    public void delete(Long id) {
         Producer producer = findByIdOrElseThrow(id);
         repository.delete(producer);
     }
+
     public void update(Producer producerToUpdate) {
         Producer producer = findByIdOrElseThrow(producerToUpdate.getId());
         producer.setCreatedAt(producer.getCreatedAt());

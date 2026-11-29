@@ -8,11 +8,11 @@ import java.util.List;
 
 @Component
 public class HeroData {
-    private static List<Hero> heroes = new ArrayList<>();
+    private static final List<Hero> heroes = new ArrayList<>();
 
     static {
-        Hero stu = new Hero(2L,"Stu","Avanço com rastro de fogo");
-        heroes.addAll(List.of(new Hero(1L,"Piper","Deixar bombas ao pular de paraquedas"),stu));
+        Hero stu = new Hero(2L, "Stu", "Avanço com rastro de fogo");
+        heroes.addAll(List.of(new Hero(1L, "Piper", "Deixar bombas ao pular de paraquedas"), stu));
     }
 
     public List<Hero> getHeroes() {

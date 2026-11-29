@@ -1,4 +1,4 @@
 datasource:
-  url: "host/8080"
-  username: "carlos"
-  password: "1234"
+  url: ${DS_URL:host/}:${DS_PORT:3306}
+  username: ${DS_USERNAME:carlos}
+  password: ${DS_PASSWORD:1234}

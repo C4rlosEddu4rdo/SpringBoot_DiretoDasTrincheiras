@@ -12,7 +12,9 @@ import java.util.List;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface AnimeMapper {
     AnimeResponse toAnimeResponse(Anime anime);
+
     Anime toAnime(AnimePostRequest animePostRequest);
+
     Anime toAnime(AnimePutRequest animePutRequest);
 
     List<AnimeResponse> toAnimeResponseList(List<Anime> animes);

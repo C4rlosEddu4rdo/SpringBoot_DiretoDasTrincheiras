@@ -16,7 +16,7 @@ public class ConnectionController {
     private final Connection configuration;
 
     @GetMapping
-    public ResponseEntity<Connection> connections(){
+    public ResponseEntity<Connection> connections() {
         return new ResponseEntity<>(configuration, HttpStatus.OK);
     }
 }

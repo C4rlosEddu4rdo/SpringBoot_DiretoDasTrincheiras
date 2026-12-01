@@ -80,11 +80,12 @@ class AnimeRepositoryTest {
     void update() {
         BDDMockito.when(animeData.getAnimes()).thenReturn(animesList);
         Anime newAnime = animesList.getFirst();
-        newAnime.setName("New Anime");
-        animeRepository.update(newAnime);
-        Assertions.assertThat(animesList).contains(newAnime);
+        String name = "AnimeNewName";
+        Anime animeUpdated = Anime.builder().id(newAnime.getId()).name(name).build();
+        animeRepository.update(animeUpdated);
+        Assertions.assertThat(animesList).contains(animeUpdated);
         Optional<Anime> animeById = animeRepository.findById(newAnime.getId());
         Assertions.assertThat(animeById).isPresent();
-        Assertions.assertThat(animeById.get().getName()).isEqualTo(newAnime.getName());
+        Assertions.assertThat(animeById.get().getName()).isEqualTo(animeUpdated.getName());
     }
 }

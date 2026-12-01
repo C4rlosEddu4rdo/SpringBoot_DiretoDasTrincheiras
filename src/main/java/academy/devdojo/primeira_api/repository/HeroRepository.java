@@ -43,8 +43,8 @@ public class HeroRepository {
     }
 
     public void update(Hero hero) {
-        heroData.getHeroes().stream().filter(h -> h.getId().equals(hero.getId())).findFirst().ifPresent(heroData.getHeroes()::remove);
-        heroData.getHeroes().add(hero);
+        List<Hero> heroes = heroData.getHeroes();
+        heroData.getHeroes().stream().filter(h -> h.getId().equals(hero.getId())).findFirst().ifPresent(existingHero -> heroes.set(heroes.indexOf(existingHero), hero));
     }
 
 

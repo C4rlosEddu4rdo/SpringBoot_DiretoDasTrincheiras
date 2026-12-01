@@ -96,12 +96,13 @@ class HeroRepositoryTest {
     void update_DeletarHero_QuandoBemSucessedido() {
         BDDMockito.when(heroData.getHeroes()).thenReturn(heroesList);
         var first = heroesList.getFirst();
-        first.setName("NovoName");
-        heroRepository.update(first);
-        Assertions.assertThat(heroesList).contains(first);
+        String newName = "newName";
+        Hero build = Hero.builder().id(first.getId()).name(newName).build();
+        heroRepository.update(build);
+        Assertions.assertThat(heroesList).contains(build);
         var heroByIdOptional = heroRepository.findById(first.getId());
         Assertions.assertThat(heroByIdOptional).isPresent();
-        Assertions.assertThat(heroByIdOptional.get().getName()).isEqualTo(first.getName());
+        Assertions.assertThat(heroByIdOptional.get().getName()).isEqualTo(build.getName());
     }
 
 

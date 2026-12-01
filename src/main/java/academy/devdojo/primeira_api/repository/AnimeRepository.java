@@ -2,6 +2,8 @@ package academy.devdojo.primeira_api.repository;
 
 import academy.devdojo.primeira_api.data.AnimeData;
 import academy.devdojo.primeira_api.domain.Anime;
+import academy.devdojo.primeira_api.domain.Hero;
+import academy.devdojo.primeira_api.domain.Producer;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
@@ -26,6 +28,8 @@ public class AnimeRepository {
     }
 
     public Anime save(Anime anime) {
+        var animeId = animeData.getAnimes().stream().mapToLong(Anime::getId).max().orElse(0L) + 1;
+        anime.setId(animeId);
         animeData.getAnimes().add(anime);
         return anime;
     }
@@ -35,7 +39,7 @@ public class AnimeRepository {
     }
 
     public void update(Anime anime) {
-        deleteById(anime);
-        save(anime);
+        List<Anime> animes = animeData.getAnimes();
+        animes.stream().filter(h -> h.getId().equals(anime.getId())).findFirst().ifPresent(animeExiting -> animes.set(animes.indexOf(animeExiting), anime));
     }
 }

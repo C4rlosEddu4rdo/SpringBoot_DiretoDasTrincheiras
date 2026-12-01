@@ -33,7 +33,7 @@ public class ProducerService {
 
     public void update(Producer producerToUpdate) {
         Producer producer = findByIdOrElseThrow(producerToUpdate.getId());
-        producer.setCreatedAt(producer.getCreatedAt());
+        producer.setName(producerToUpdate.getName());
         repository.update(producer);
     }
 

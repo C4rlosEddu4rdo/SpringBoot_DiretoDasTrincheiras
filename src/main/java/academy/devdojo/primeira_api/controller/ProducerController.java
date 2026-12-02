@@ -19,14 +19,14 @@ import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "v1/producers")
+@RequestMapping(value = "/v1/producers")
 @Log4j2
 public class ProducerController {
     private final ProducerMapper producerMapper;
     private final ProducerService producerService;
 
     @GetMapping
-    public ResponseEntity<List<ProducerResponse>> listAllOrFindyByName(@RequestParam(required = false) String name) {
+    public ResponseEntity<List<ProducerResponse>> listAllOrFindByName(@RequestParam(required = false) String name) {
         log.debug("solicitação recebida para listar todos os producers, nome do parâmetro {}", name);
 
         var producers = producerService.findAll(name);

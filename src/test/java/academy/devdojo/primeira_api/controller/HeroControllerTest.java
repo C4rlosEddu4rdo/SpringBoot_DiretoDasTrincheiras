@@ -30,7 +30,7 @@ import java.util.List;
 
 @WebMvcTest(HeroController.class)
 //@ComponentScan(basePackages = "academy.devdojo")
-@Import({HeroMapperImpl.class, HeroService.class, HeroData.class, HeroRepository.class, FileUtils.class, HeroUtils.class, ConnectionConfiguration.class})
+@Import({HeroMapperImpl.class, HeroService.class, HeroRepository.class, FileUtils.class, HeroUtils.class, ConnectionConfiguration.class})
 //@ActiveProfiles("test")
 class HeroControllerTest {
     private static final String URl = "/v1/hero";

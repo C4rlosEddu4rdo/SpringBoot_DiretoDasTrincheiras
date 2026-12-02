@@ -33,6 +33,7 @@ public class AnimeService {
 
     public void update(Anime anime) {
         Anime animeUpdate = findByIdOrElseThrow(anime.getId());
+        animeUpdate.setName(anime.getName());
         animeRepository.save(animeUpdate);
     }
 

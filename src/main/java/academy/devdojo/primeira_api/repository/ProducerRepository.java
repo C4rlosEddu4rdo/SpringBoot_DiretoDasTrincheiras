@@ -2,7 +2,6 @@ package academy.devdojo.primeira_api.repository;
 
 import academy.devdojo.primeira_api.config.ConnectionConfiguration;
 import academy.devdojo.primeira_api.data.ProducerData;
-import academy.devdojo.primeira_api.domain.Hero;
 import academy.devdojo.primeira_api.domain.Producer;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;

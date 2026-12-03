@@ -2,8 +2,6 @@ package academy.devdojo.primeira_api.repository;
 
 import academy.devdojo.primeira_api.data.AnimeData;
 import academy.devdojo.primeira_api.domain.Anime;
-import academy.devdojo.primeira_api.domain.Hero;
-import academy.devdojo.primeira_api.domain.Producer;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 

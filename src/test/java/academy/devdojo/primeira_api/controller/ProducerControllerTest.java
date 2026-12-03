@@ -112,7 +112,7 @@ public class ProducerControllerTest {
         BDDMockito.doReturn(producerSave).when(producerRepository).save(ArgumentMatchers.any());
         var request = fileUtils.readRosourceFile("producer/post-request-producer-200.json");
         var response = fileUtils.readRosourceFile("producer/post-response-producer-201.json");
-        mockMvc.perform(MockMvcRequestBuilders.post(URL).content(request).contentType(MediaType.APPLICATION_JSON).header("tutorial-api-key","v1"))
+        mockMvc.perform(MockMvcRequestBuilders.post(URL).content(request).contentType(MediaType.APPLICATION_JSON).header("tutorial-api-key", "v1"))
                 .andDo(MockMvcResultHandlers.print())
                 .andExpect(MockMvcResultMatchers.status().isCreated())
                 .andExpect(MockMvcResultMatchers.content().json(response));
@@ -127,6 +127,7 @@ public class ProducerControllerTest {
                 .andExpect(MockMvcResultMatchers.status().isNoContent());
 
     }
+
     @Test
     void update_ThrownResponseStatusException_WhenProducerNotFound() throws Exception {
         BDDMockito.when(producerData.getProducers()).thenReturn(producersList);
@@ -136,19 +137,21 @@ public class ProducerControllerTest {
                 .andExpect(MockMvcResultMatchers.status().isBadRequest());
 
     }
+
     @Test
     void delete_RemoveProducer_WhenSuccessful() throws Exception {
         BDDMockito.when(producerData.getProducers()).thenReturn(producersList);
-        mockMvc.perform(MockMvcRequestBuilders.delete(URL + "/{id}",producersList.getFirst().getId()))
+        mockMvc.perform(MockMvcRequestBuilders.delete(URL + "/{id}", producersList.getFirst().getId()))
                 .andDo(MockMvcResultHandlers.print())
                 .andExpect(MockMvcResultMatchers.status().isNoContent());
 
     }
+
     @Test
     void delete_ThrownResponseStatusException_WhenProducerNotFound() throws Exception {
         Long idNotExist = 99L;
         BDDMockito.when(producerData.getProducers()).thenReturn(producersList);
-        mockMvc.perform(MockMvcRequestBuilders.delete(URL + "/{id}",idNotExist))
+        mockMvc.perform(MockMvcRequestBuilders.delete(URL + "/{id}", idNotExist))
                 .andDo(MockMvcResultHandlers.print())
                 .andExpect(MockMvcResultMatchers.status().isBadRequest());
 

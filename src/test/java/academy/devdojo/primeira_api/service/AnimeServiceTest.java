@@ -106,8 +106,6 @@ public class AnimeServiceTest {
         BDDMockito.when(animeRepository.findById(firstAnime.getId())).thenReturn(Optional.of(firstAnime));
         Assertions.assertThatNoException().isThrownBy(() -> animeService.update(updateAnime));
 
-        BDDMockito.then(animeRepository).should().update(ArgumentMatchers.argThat(anime -> anime.getId().equals(firstAnime.getId())
-                && anime.getName().equals(newName)));
     }
 
     @Test

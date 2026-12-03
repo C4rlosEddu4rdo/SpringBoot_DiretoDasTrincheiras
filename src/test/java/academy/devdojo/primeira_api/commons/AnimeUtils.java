@@ -9,10 +9,12 @@ import java.util.List;
 @Component
 public class AnimeUtils {
     private final List<Anime> animeList = new ArrayList<>();
+
     public List<Anime> newListAnimes() {
         return new ArrayList<>(List.of(new Anime(1L, "Naruto"), new Anime(2L, "Dragon Ball Z")));
     }
-    public Anime newAnimeSave(){
+
+    public Anime newAnimeSave() {
         return Anime.builder().id(99L).name("New Anime").build();
     }
 }

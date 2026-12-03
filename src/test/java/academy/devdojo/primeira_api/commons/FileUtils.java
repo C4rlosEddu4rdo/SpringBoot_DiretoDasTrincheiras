@@ -13,6 +13,7 @@ import java.nio.file.Files;
 public class FileUtils {
     @Autowired
     private ResourceLoader resourceLoader;
+
     public String readRosourceFile(String file) throws IOException {
         var fileName = resourceLoader.getResource("classpath:%s".formatted(file));
         //return new String(Files.readAllBytes(fileName.toPath()))
@@ -20,6 +21,7 @@ public class FileUtils {
             return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
         }
     }
+
     public String readFile(String file) throws IOException {
         File getFile = resourceLoader.getResource("classpath:%s".formatted(file)).getFile();
         return new String(Files.readAllBytes(getFile.toPath()));

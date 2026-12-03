@@ -44,6 +44,7 @@ public class ProducerRepositoryTest {
         var producers = producerRepository.findById(expectedProducer.getId());
         Assertions.assertThat(producers).isPresent().contains(expectedProducer);
     }
+
     @Test
     void findById_ReturnEmptyListProducer_WhenProducerIsNotFound() {
         BDDMockito.when(producerData.getProducers()).thenReturn(producersList);
@@ -73,7 +74,7 @@ public class ProducerRepositoryTest {
     @Test
     void save_CreatedProducer_WhenSuccessful() {
         BDDMockito.when(producerData.getProducers()).thenReturn(producersList);
-        var listInitial =  producersList.size();
+        var listInitial = producersList.size();
         Producer producer = producersUtils.newProducerSave();
         Producer producerSave = producerRepository.save(producer);
         Assertions.assertThat(producerSave).isNotNull().isEqualTo(producer);
@@ -85,7 +86,7 @@ public class ProducerRepositoryTest {
     @Test
     void delete_RemovedProducer_WhenSuccessful() {
         BDDMockito.when(producerData.getProducers()).thenReturn(producersList);
-        var listInitial =  producersList.size();
+        var listInitial = producersList.size();
         var producer = producersList.getFirst();
         producerRepository.delete(producer);
         Assertions.assertThat(producersList).hasSize(listInitial - 1).isNotEmpty().doesNotContain(producer);
@@ -94,7 +95,7 @@ public class ProducerRepositoryTest {
     @Test
     void update_UpdatedProducer_WhenSuccessful() {
         BDDMockito.when(producerData.getProducers()).thenReturn(producersList);
-        var listInitial =  producersList.size();
+        var listInitial = producersList.size();
         String newName = "newName";
         var producer = producersList.getFirst();
 

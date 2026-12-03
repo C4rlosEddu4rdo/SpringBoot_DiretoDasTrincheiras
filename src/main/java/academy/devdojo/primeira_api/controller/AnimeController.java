@@ -16,7 +16,7 @@ import java.util.List;
 
 @Log4j2
 @RestController
-@RequestMapping(value = "v1/animes")
+@RequestMapping(value = "v1/anime")
 @RequiredArgsConstructor
 public class AnimeController {
     private final AnimeMapper MAPPER;
@@ -26,9 +26,7 @@ public class AnimeController {
     public ResponseEntity<List<AnimeResponse>> listAllOrFindByName(@RequestParam(required = false) String name) {
         log.debug("solicitação recebida para listar todos os animes, nome do parâmetro {}", name);
         var anime = service.findAll(name);
-
         var animeResponseList = MAPPER.toAnimeResponseList(anime);
-
         return ResponseEntity.ok(animeResponseList);
     }
 
